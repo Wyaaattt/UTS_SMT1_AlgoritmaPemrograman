@@ -1,0 +1,131 @@
+ALGORITHM MenuProgram
+
+PROCEDURE Main
+  DECLARE choice : integer
+  DECLARE again : boolean
+  again ← TRUE
+  WHILE again DO
+    ShowMenu()
+    choice ← ReadInt("Pilihan Anda No (1-5): ")
+    CASE choice OF
+      1 : Factorial()
+      2 : PositiveNegative()
+      3 : PowerResult()
+      4 : EvenOdd()
+      5 : PRINT "Keluar dari program"
+      OTHERWISE : PRINT "Pilihan tidak valid"
+    END CASE
+    IF choice = 5 THEN
+      again ← FALSE
+    ELSE
+      again ← TryAgain()
+    END IF
+    PRINT blank line
+  END WHILE
+END PROCEDURE
+
+
+FUNCTION ReadInt(prompt) → integer
+  DECLARE value : integer
+  PRINT prompt
+  WHILE input IS NOT integer DO
+    discard input
+    PRINT "Harus angka. " + prompt
+  END WHILE
+  READ value
+  RETURN value
+END FUNCTION
+
+
+FUNCTION TryAgain() → boolean
+  DECLARE answer : string
+  PRINT "Ingin mencoba lagi? [Y/N]: "
+  INPUT answer
+  WHILE answer ≠ "Y" AND answer ≠ "N" (case-insensitive) DO
+    PRINT "Masukkan Y atau N: "
+    INPUT answer
+  END WHILE
+  RETURN answer = "Y" (case-insensitive)
+END FUNCTION
+
+
+PROCEDURE ShowMenu
+  PRINT "=" repeated 44 times
+  PRINT "Menu Pilihan"
+  PRINT "=" repeated 44 times
+  PRINT "1. Nilai Faktorial dari sebuah bilangan"
+  PRINT "2. Positif dan Negatif dari sebuah bilangan"
+  PRINT "3. Hasil Pangkat"
+  PRINT "4. Tabel Genap dan Ganjil"
+  PRINT "5. Keluar"
+  PRINT "=" repeated 44 times
+END PROCEDURE
+
+
+PROCEDURE Factorial
+  DECLARE n, i : integer
+  DECLARE result : long
+  n ← ReadInt("Masukkan bilangan: ")
+  WHILE n < 0 DO
+    PRINT "Faktorial tidak terdefinisi untuk bilangan negatif"
+    n ← ReadInt("Masukkan bilangan: ")
+  END WHILE
+  result ← 1
+  FOR i ← 2 TO n DO
+    result ← result × i
+    IF result EXCEEDS long limit THEN
+      PRINT "Terlalu besar, melebihi batas long (maks 20!)"
+      PRINT blank line
+      RETURN
+    END IF
+  END FOR
+  PRINT "Nilai Faktorial " + n + " adalah " + result
+  PRINT blank line
+END PROCEDURE
+
+
+PROCEDURE PositiveNegative
+  DECLARE number : integer
+  number ← ReadInt("Masukkan bilangan: ")
+  IF number > 0 THEN
+    PRINT "Bilangan yang diinput adalah Bilangan Positif"
+  ELSE IF number < 0 THEN
+    PRINT "Bilangan yang diinput adalah Bilangan Negatif"
+  ELSE
+    PRINT "Bukan bilangan positif ataupun negatif"
+  END IF
+END PROCEDURE
+
+
+PROCEDURE PowerResult
+  DECLARE number, result : long
+  DECLARE i : integer
+  number ← ReadInt("Masukkan bilangan: ")
+  result ← 1
+  FOR i ← 1 TO 10 DO
+    result ← result × number
+    IF result EXCEEDS long limit THEN
+      PRINT "Berhenti: hasil melebihi batas long"
+      PRINT blank line
+      RETURN
+    END IF
+    PRINT number + " pangkat " + i + " adalah " + result
+  END FOR
+  PRINT blank line
+END PROCEDURE
+
+
+PROCEDURE EvenOdd
+  DECLARE limit, i : integer
+  limit ← ReadInt("Sampai Berapa: ")
+  PRINT "Genap: "
+  FOR i ← 2 TO limit STEP 2 DO
+    PRINT i + " "
+  END FOR
+  PRINT new line
+  PRINT "Ganjil: "
+  FOR i ← 1 TO limit STEP 2 DO
+    PRINT i + " "
+  END FOR
+  PRINT new line
+END PROCEDURE
